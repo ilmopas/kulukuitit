@@ -1276,7 +1276,8 @@ def zip_download():
             zf.write(path, name)
 
     buf.seek(0)
-    zip_name = f"kulukuitit_{re.sub(r'[^\\w\\-]', '_', label)}.zip"
+    safe_label = re.sub(r'[^\w\-]', '_', label)
+    zip_name = f"kulukuitit_{safe_label}.zip"
     return Response(buf.read(), mimetype="application/zip",
                     headers={"Content-Disposition": f'attachment; filename="{zip_name}"'})
 
